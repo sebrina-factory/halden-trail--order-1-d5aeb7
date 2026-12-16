@@ -57,3 +57,14 @@ def calculate_incomplete_deduction(item_value_cents: int, is_complete: bool) -> 
     if is_complete:
         return item_value_cents
     return int(item_value_cents * 0.85)
+
+
+# --- stage: check_handoff_conditions ---
+@helper("Determine if the ticket must be handed off to a human agent.")
+def check_handoff_conditions(has_safety_incident: bool, has_legal_threat: bool, has_payment_dispute: bool, recent_returns_count: int) -> bool:
+    return bool(
+        has_safety_incident
+        or has_legal_threat
+        or has_payment_dispute
+        or recent_returns_count > 3
+    )
