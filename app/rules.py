@@ -17,3 +17,20 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         HELPERS[fn.__name__] = {"fn": fn, "doc": doc}
         return fn
     return wrap
+
+import datetime  # noqa: E402,F401
+import math  # noqa: E402,F401
+
+
+# --- stage: check_return_window ---
+@helper("Determine return eligibility type based on timing, defects, and final sale status.")
+def check_return_window(days_since_delivery: int, is_defective: bool, is_final_sale: bool) -> str:
+    if is_defective:
+        return "replacement_or_refund"
+    if is_final_sale:
+        return "no_return"
+    if days_since_delivery <= 30:
+        return "full_refund"
+    if days_since_delivery <= 60:
+        return "store_credit_or_exchange"
+    return "no_return"
