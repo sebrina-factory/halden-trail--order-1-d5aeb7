@@ -40,3 +40,12 @@ def check_return_window(days_since_delivery: int, is_defective: bool, is_final_s
 @helper("Calculate the shipping label fee in cents to be deducted from the refund.")
 def calculate_shipping_deduction(is_halden_error: bool) -> int:
     return 0 if is_halden_error else 800
+
+
+# --- stage: apply_refund_cap ---
+@helper("Cap the refund amount so it never exceeds the amount paid less what was already refunded.")
+def apply_refund_cap(item_paid_cents: int, already_refunded_cents: int, requested_amount_cents: int) -> int:
+    max_refundable = item_paid_cents - already_refunded_cents
+    if requested_amount_cents < 0:
+        return requested_amount_cents
+    return max(0, min(requested_amount_cents, max_refundable))
