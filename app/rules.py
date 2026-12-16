@@ -34,3 +34,9 @@ def check_return_window(days_since_delivery: int, is_defective: bool, is_final_s
     if days_since_delivery <= 60:
         return "store_credit_or_exchange"
     return "no_return"
+
+
+# --- stage: calculate_shipping_deduction ---
+@helper("Calculate the shipping label fee in cents to be deducted from the refund.")
+def calculate_shipping_deduction(is_halden_error: bool) -> int:
+    return 0 if is_halden_error else 800
