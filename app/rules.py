@@ -49,3 +49,11 @@ def apply_refund_cap(item_paid_cents: int, already_refunded_cents: int, requeste
     if requested_amount_cents < 0:
         return requested_amount_cents
     return max(0, min(requested_amount_cents, max_refundable))
+
+
+# --- stage: calculate_incomplete_deduction ---
+@helper("Apply a 15% deduction if the item is returned incomplete, returning the final item value.")
+def calculate_incomplete_deduction(item_value_cents: int, is_complete: bool) -> int:
+    if is_complete:
+        return item_value_cents
+    return int(item_value_cents * 0.85)
