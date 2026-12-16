@@ -8,10 +8,10 @@
   "currency": "USD",
   "amounts_in": "cents",
   "approval": {
-    "limit_cents": 25000,
+    "limit_cents": 15000,
     "limit_inclusive": false,
     "channel": "refund-approvals",
-    "source": "ask:tomas#7"
+    "source": "change:halden-change-1"
   },
   "rules": [
     {
@@ -29,7 +29,8 @@
         "window_days": 30,
         "delivery_day": 0
       },
-      "source": "ask:ivy#13"
+      "source": "ask:ivy#13",
+      "note": "Still in force. Change halden-change-1 (R1, R2) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R2",
@@ -40,7 +41,8 @@
         "min_day": 31,
         "max_day": 60
       },
-      "source": "ask:ivy#11"
+      "source": "ask:ivy#11",
+      "note": "Still in force. Change halden-change-1 (R1, R2) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R3",
@@ -101,7 +103,8 @@
       "numbers": {
         "approval_threshold_cents": 25000
       },
-      "source": "ask:tomas#7"
+      "source": "ask:tomas#7",
+      "note": "Still in force. Change halden-change-1 (R1, R2) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R11",
@@ -120,6 +123,12 @@
       "when": "Only one piece of a kit, set or bundle comes back",
       "then": "A returned kit part is refunded at kit price × part list price ÷ the sum of the kit's list prices.",
       "source": "ask:ivy#19"
+    },
+    {
+      "id": "CHANGE-halden-change-1",
+      "when": "from now on (overrides older rules where they differ)",
+      "then": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+      "source": "change:halden-change-1"
     }
   ],
   "handoff": [
@@ -181,8 +190,14 @@
     "every payment call goes to the test payment system, never live money"
   ],
   "open_questions": [],
-  "mold_version": 1,
+  "mold_version": 2,
   "order_id": "halden-order-1",
   "product_id": "halden-trail--order-1-d5aeb7",
-  "checks": []
+  "checks": [],
+  "changes": [
+    {
+      "order_id": "halden-change-1",
+      "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same."
+    }
+  ]
 }

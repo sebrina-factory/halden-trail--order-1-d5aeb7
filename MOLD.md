@@ -9,7 +9,7 @@ Goal: Read each return request, check the order, apply returns policy, refund or
 
 ## Approval
 
-Above 25000 cents (exclusive) waits for approval in `refund-approvals`. Source: ask:tomas#7
+Above 15000 cents (exclusive) waits for approval in `refund-approvals`. Source: change:halden-change-1
 
 ## Rules
 
@@ -27,6 +27,7 @@ Above 25000 cents (exclusive) waits for approval in `refund-approvals`. Source: 
 | R10 | Any single refund or credit is above $250 ($25000 cents) | Waits for approval in #refund-approvals. $250 exactly does not. | ask:tomas#7 |
 | R11 | An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days | Pass them to a person and make no refund decision | ask:rosa#2 |
 | R12 | Only one piece of a kit, set or bundle comes back | A returned kit part is refunded at kit price × part list price ÷ the sum of the kit's list prices. | ask:ivy#19 |
+| CHANGE-halden-change-1 | from now on (overrides older rules where they differ) | Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same. | change:halden-change-1 |
 
 ## Hand to a person
 
